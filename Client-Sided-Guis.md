@@ -29,7 +29,7 @@ public class ExampleScreen extends ClientCottonScreen {
 
 ```java
 public class ExampleGui extends LightweightGuiDescription {
-    public LaptopGui() {
+    public ExampleGui() {
         WGridPanel root = new WGridPanel();
         setRootPanel(root);
         root.setSize(256, 240);
