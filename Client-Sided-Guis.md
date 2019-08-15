@@ -18,7 +18,7 @@ import io.github.cottonmc.cotton.gui.client.ClientCottonScreen;
  *  class so that anyone making edits or adding buttons can find us
  *  with an instanceof check */
 public class ExampleScreen extends ClientCottonScreen {
-    public DeviceScreen(GuiDescription description) {
+    public ExampleScreen(GuiDescription description) {
         super(description);
     }
 
