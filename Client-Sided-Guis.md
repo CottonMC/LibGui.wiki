@@ -72,6 +72,5 @@ MinecraftClient.getInstance().openScreen(new ClientCottonScreen(new ExampleGui()
 
 That's it. No ContainerType, no packets, just **be absolutely certain to only do this on the client**.
 
-
 ## Next steps
 (coming soon: How to add your ClientCottonScreen as a modmenu settings gui)
