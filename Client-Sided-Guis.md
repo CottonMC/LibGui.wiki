@@ -42,6 +42,8 @@ public class ExampleGui extends LightweightGuiDescription {
         
         WLabel label = new WLabel(new LiteralText("Test"), 0xFFFFFF);
         root.add(label, 0, 4, 2, 1);
+
+        root.validate(this);
     }
     
     
