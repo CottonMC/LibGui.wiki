@@ -5,8 +5,8 @@ This is how to get LibGui into your development environment:
     ```groovy
     repositories {
         maven {
-            name = 'CottonMC'
-            url = 'http://server.bbkr.space:8081/artifactory/libs-release'
+            name = "CottonMC"
+            url = "http://server.bbkr.space:8081/artifactory/libs-release"
         }
     }
     ```
