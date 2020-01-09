@@ -146,3 +146,14 @@ public class WMyWidget extends WWidget {
 
 In the code example we focus the widget by clicking on it. **After** we have done that the `onCharTyped` and `onKeyPressed` methods will be triggered.
 
+### List of all possible events
+- `onMouseDown(int x, int y, int button)`
+- `onMouseUp(int x, int y, int button)`
+- `onMouseDrag(int x, int y, int button)`
+- `onClick(int x, int y, int button)`
+- `onMouseScroll(int x, int y, double amount)`
+- `onCharTyped(char ch)`
+- `onKeyPressed(int ch, int key, int modifiers)`
+- `onKeyReleased(int ch, int key, int modifiers)`
+- `onFocusGained()`
+- `onFocusLost()`
