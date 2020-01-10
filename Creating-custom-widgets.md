@@ -51,13 +51,11 @@ public class WMyWidget extends WWidget {
 There are several event methods in the `WWidget` class that can be overwritten to change functionality. We will go over a few of them.
 
 ### On mouse down
-The obvious one. When a user clicks on `WMyWidget` then `onMouseDown` will execute.
+The obvious one. When a user clicks on `WMyWidget` then `onClick` will execute.
 ```java
 public class WMyWidget extends WWidget {
-
     @Override
-    public WWidget onMouseDown(int x, int y, int button) {
-        return super.onMouseDown(x, y, button);
+    public void onClick(int x, int y, int button) {
         // x & y are the coordinates of the mouse when the event was triggered
         // int button is which button was pressed
     }
@@ -73,7 +71,6 @@ The `button` codes are:
 This event will trigger when the user scrolls in the widget.
 ```java
 public class WMyWidget extends WWidget {
-
     @Override
     public void onMouseScroll(int x, int y, double amount) {
         super.onMouseScroll(x, y, amount);
@@ -81,25 +78,22 @@ public class WMyWidget extends WWidget {
     }
 }
 ```
-`amount` will be 1 when you scroll up and -1 when you scroll down.
+`amount` will be positive when you scroll up and negative when you scroll down.
 
-### Focussed events
-Some events will only trigger when a widget has been focussed (like focussing an input field). To do this we need to override the `canFocus` so it returns `true` after that we need to call `requestFocus` to actually focus it.
+### Focused events
+Some events will only trigger when a widget has been focused (like focusing an input field). To do this we need to override the `canFocus` so it returns `true`. After that we need to call `requestFocus` to actually focus it.
 
 ```java
 public class WMyWidget extends WWidget {
-
     @Override
     public void onClick(int x, int y, int button) {
-        requestFocus(); // To make a widget focussed
-        super.onClick(x, y, button);
+        requestFocus(); // To focus a widget
     }
 
     @Override
     public boolean canFocus() {
-        return true; // To make a widget able to become focussed
+        return true; // To make a widget able to become focused
     }
-
 }
 ```
 
@@ -119,11 +113,9 @@ There are two different keyboard events. `onKeyPressed` and `onCharTyped`
 
 ```java
 public class WMyWidget extends WWidget {
-
     @Override
     public void onClick(int x, int y, int button) {
         requestFocus();
-        super.onClick(x, y, button);
     }
 
     @Override
@@ -133,14 +125,13 @@ public class WMyWidget extends WWidget {
 
     @Override
     public void onCharTyped(char ch) {
-        super.onCharTyped(ch);
+        System.out.println("Character typed: " + ch);
     }
 
     @Override
     public void onKeyPressed(int ch, int key, int modifiers) {
-        super.onKeyPressed(ch, key, modifiers);
+        System.out.println("Key pressed: " + ch);
     }
-
 }
 ```
 
