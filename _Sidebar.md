@@ -6,11 +6,13 @@
 [[Getting Started with GUIs]]  
 [[Client Sided Guis]]
 
-### Widgets
+### Working with widgets
 [[Labels]]  
 [[Buttons]]  
 [[Panels]]  
 [[Sliders]]  
+
+[[Background painters]]  
 
 ### Advanced guides
 [[Creating custom widgets]] (WIP)
