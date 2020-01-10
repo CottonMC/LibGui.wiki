@@ -50,7 +50,7 @@ public class WMyWidget extends WWidget {
 ## Custom input handling
 There are several event methods in the `WWidget` class that can be overwritten to change functionality. We will go over a few of them.
 
-### On mouse down
+### Mouse clicked
 The obvious one. When a user clicks on `WMyWidget` then `onClick` will execute.
 ```java
 public class WMyWidget extends WWidget {
@@ -67,7 +67,7 @@ The `button` codes are:
 - 1: Right mouse button
 - 2: Scrollwheel mouse button
 
-### On mouse scroll
+### Mouse scrolling
 This event will trigger when the user scrolls in the widget.
 ```java
 public class WMyWidget extends WWidget {
