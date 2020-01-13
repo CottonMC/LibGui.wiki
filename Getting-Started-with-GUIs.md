@@ -58,7 +58,7 @@ Somewhere in a "client" ModInitializer so that it runs only on client startup:
 ```java
 ScreenProviderRegistry.INSTANCE.registerFactory(ExampleBlock.ID, (syncId, identifier, player, buf) -> new ExampleBlockScreen(new ExampleBlockController(syncId, player.inventory, BlockContext.create(player.world, buf.readBlockPos())), player));
 ```
-To configure the initializers you will see in the `fabric.mod.json` file a entrypoints entry. Make sure you have entrypoints `"main"` and `"client"` configured to your wishes.
+To configure the initializers you will see in the `fabric.mod.json` file an entrypoints entry. Make sure you have entrypoints `"main"` and `"client"` configured to your wishes.
 
 
 # Implement the `onUse` method on your Block
