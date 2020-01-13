@@ -58,23 +58,24 @@ Somewhere in a "client" ModInitializer so that it runs only on client startup:
 ```java
 ScreenProviderRegistry.INSTANCE.registerFactory(ExampleBlock.ID, (syncId, identifier, player, buf) -> new ExampleBlockScreen(new ExampleBlockController(syncId, player.inventory, BlockContext.create(player.world, buf.readBlockPos())), player));
 ```
-To configure the initializers you will see in the `fabric.mod.json` file an entrypoints entry. Make sure you have entrypoints `"main"` and `"client"` configured to your wishes.
+
+This is the same thing, but for the client. Again, the other side of this is coming right up. To configure the initializers, you will see an `entrypoints` object in the `fabric.mod.json` file. Make sure you have the entrypoints `"main"` and `"client"` configured to your wishes.
 
 
 # Implement the `onUse` method on your Block
 
 ```java
 	@Override
-    public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
-        if (world.isClient) return ActionResult.PASS;
+	public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
+		if (world.isClient) return ActionResult.PASS;
 
-        BlockEntity be = world.getBlockEntity(pos);
-        if (be!=null && be instanceof ExampleBlockEntity) {
-            ContainerProviderRegistry.INSTANCE.openContainer(ExampleBlock.ID, player, (packetByteBuf -> packetByteBuf.writeBlockPos(pos)));
-        }
+		BlockEntity be = world.getBlockEntity(pos);
+		if (be!=null && be instanceof ExampleBlockEntity) {
+			ContainerProviderRegistry.INSTANCE.openContainer(ExampleBlock.ID, player, (packetByteBuf -> packetByteBuf.writeBlockPos(pos)));
+		}
 
-        return ActionResult.SUCCESS;
-    }
+		return ActionResult.SUCCESS;
+	}
 ```
 
 The important thing here is that `ID` is the same Identifier provided to both `ContainerProviderRegistry` and `ScreenProviderRegistry`. At the other end of the connection, the gui will be looked up and activated based on ID. Also, we're writing a blockpos into the packet buffer to help the other end construct a BlockContext, which we did above. You can write any data into the packet here, as long as your providers know how to decode it at gui startup.
