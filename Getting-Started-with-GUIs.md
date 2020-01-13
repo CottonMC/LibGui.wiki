@@ -9,7 +9,7 @@
 
 Later in the process we'll implement the `onUse` method on the Block.
 
-# Subclass `CottonInventoryScreen` and `CottonScreenController`
+# Creating the container GUI
 
 `CottonCraftingController` is the abstract superclass for shared gui state. Subclass this and add whatever components you'll need to your root panel:
 
@@ -45,7 +45,7 @@ public class ExampleBlockScreen extends CottonInventoryScreen<ExampleBlockContro
 
 Subclassing `CottonInventoryScreen` is optional but highly recommended. You could use the class as provided, but many GUI addons identify a gui by its Screen class, so creating a per-gui subclass helps sync up things like "recipes" buttons and helps other modders interact with your code.
 
-# Register everything with Fabric
+# Register the GUI
 
 Somewhere in a "main" ModInitializer so that it runs on both client and server:
 ```java
