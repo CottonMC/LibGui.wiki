@@ -1,5 +1,6 @@
 If you're writing a config panel, an instruction book, or any other non-inventory gui, it's often easier to have nothing to do with `AbstractContainerScreen`. That's where `ClientCottonScreen` comes in.
 
+If you prefer to watch a **video tutorial**. There is one available on YouTube: <https://www.youtube.com/watch?v=WZbKcQ6B12I>
 
 To set up a clientside cotton gui, we will:
 * Make a subclass of ClientCottonScreen - you probably won't modify your subclass at all, but it helps people writing addons to your mod target your gui specifically.
