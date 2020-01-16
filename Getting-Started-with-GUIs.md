@@ -1,5 +1,7 @@
 # Prepare the Block and BlockEntity for a GUI
 
+If you prefer to watch a **video tutorial**. There is one available on YouTube: <https://www.youtube.com/watch?v=Ca769FY4pOg>
+
 ### Required Interfaces:
 * If your block has an inventory, `InventoryProvider` on the Block and/or BlockEntity (More information on how to add an inventory in the [fabric docs](https://fabricmc.net/wiki/tutorial:inventory))
 * If you want numeric fields, `PropertyDelegateHolder` on the Block and/or BlockEntity
