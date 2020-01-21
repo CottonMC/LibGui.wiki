@@ -15,4 +15,4 @@
 [[Background painters]]  
 
 ### Advanced guides
-[[Creating custom widgets]] (WIP)
+[[Creating custom widgets]]
