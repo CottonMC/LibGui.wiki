@@ -9,8 +9,13 @@
 ### Working with widgets
 [[Labels]]  
 [[Buttons]]  
+[[Slots]]  
 [[Panels]]  
+[[Bars]]  
+[[Sprites]]  
 [[Sliders]]  
+[[Lists]]  
+[[Text fields]]  
 
 [[Background painters]]  
 
