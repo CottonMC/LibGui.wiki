@@ -10,7 +10,7 @@ root.add(label, 0, 0, 4, 1);
 
 > TODO: Add screenshot
 
-## Alignments
+## Aligning labels
 
 The text of a label is on the left side by default. You can use `WLabel.setAlignment()` to change the alignment to `CENTER` or `RIGHT`.
 
