@@ -25,7 +25,7 @@ label.setAlignment(Alignment.CENTER);
 The color of a label changes depending on the darkmode setting of LibGui. You can tweak your labels light and dark colors using `WLabel.setColor()` and `WLabel.setDarkmodeColor()`. The darkmode color can be disabled using `WLabel.disableDarkmode()`.
 
 ```java
-label.setColor(0xFF0000); // Red
+label.setColor(0xFF0000).setDarkmodeColor(0x0000FF);
 ```
 
 > TODO: Add screenshot
