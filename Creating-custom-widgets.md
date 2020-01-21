@@ -1,5 +1,5 @@
-Sometimes you need a widget that isn't available in out of the box.
-You can use custom widget types to create customized versions of stock widgets or create completely new ones.
+Sometimes you need a widget that isn't available out of the box.
+You can use custom widget types to create customized versions of stock widgets or completely new ones.
 
 If you want to create a completely new widget, you can extend the `WWidget` class. If, however you only need to change a specific method, you should extend the widget that comes closest to what you want and override what's necessary.
 
