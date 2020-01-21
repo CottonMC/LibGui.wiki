@@ -140,9 +140,10 @@ In the code example we focus the widget by clicking on it. **After** we have don
 ### List of all possible events
 - `onMouseDown(int x, int y, int button)`
 - `onMouseUp(int x, int y, int button)`
-- `onMouseDrag(int x, int y, int button)`
+- `onMouseDrag(int x, int y, int button, double deltaX, double deltaY)`
 - `onClick(int x, int y, int button)`
 - `onMouseScroll(int x, int y, double amount)`
+- `onMouseMove(int x, int y)`
 - `onCharTyped(char ch)`
 - `onKeyPressed(int ch, int key, int modifiers)`
 - `onKeyReleased(int ch, int key, int modifiers)`
