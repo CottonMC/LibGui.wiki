@@ -56,9 +56,9 @@ In this example we only use a list of strings, but it could be a list of any dat
 Now all that's left is to create an instance of the ``WListPanel`` and add it to the rootPanel.
 
 ```java
-WListPanel<String, PortalDestination> list = new WListPanel<>(data, PortalDestination::new, configurator);
-		list.setListItemHeight(2*18);
-		root.add(list, 0, 2, 7, 6);
+    WListPanel<String, PortalDestination> list = new WListPanel<>(data, PortalDestination::new, configurator);
+    list.setListItemHeight(2*18);
+    root.add(list, 0, 2, 7, 6);
 ```
 
 > TODO : Add screenshot
