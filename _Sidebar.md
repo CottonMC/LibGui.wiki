@@ -8,9 +8,9 @@
 
 ### Working with widgets
 [[Labels]]  
+[[Panels]]  
 [[Buttons]]  
 [[Slots]]  
-[[Panels]]  
 [[Bars]]  
 [[Sprites]]  
 [[Sliders]]  
