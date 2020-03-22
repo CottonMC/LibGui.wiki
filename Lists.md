@@ -1,4 +1,6 @@
-The **``WListPanel``** is used to represent a list of data in a gui.
+The **``WListPanel``** is used to represent a list of data in a GUI.
+
+![](https://i.imgur.com/feZzgWY.png) ![](https://i.imgur.com/zxHkmvI.png)
 
 ## Getting started
 
@@ -49,11 +51,11 @@ We need to insert the data into the ``WListPanel``, but we still need to configu
 
 Here we do exactly that. We put the values from the ``List`` into our ``WListPanel`` one by one inserting the data from our list into the ``PortalDestination`` model.
 
-In this example we only use a list of strings, but it could be a list of any data.
+In this example, we only use a list of strings, but it could be a list of any data.
 
 ## Creating the ``WListPanel`` itself
 
-Now all that's left is to create an instance of the ``WListPanel`` and add it to the rootPanel.
+Now all that's left is to create an instance of the ``WListPanel`` and add it to the root panel.
 
 ```java
     WListPanel<String, PortalDestination> list = new WListPanel<>(data, PortalDestination::new, configurator);
@@ -61,4 +63,4 @@ Now all that's left is to create an instance of the ``WListPanel`` and add it to
     root.add(list, 0, 2, 7, 6);
 ```
 
-> TODO : Add screenshot
+![](https://i.imgur.com/Qx5iW4Q.png)
