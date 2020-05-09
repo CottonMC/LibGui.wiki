@@ -1,4 +1,5 @@
 [[Home]]
+[[2.0 migration guide]]
 
 ### Getting started
 [[Setting up LibGui|Setup]]
