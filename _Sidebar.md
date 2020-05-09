@@ -1,4 +1,4 @@
-[[Home]]
+[[Home]]  
 [[2.0 migration guide]]
 
 ### Getting started
