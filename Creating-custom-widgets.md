@@ -100,9 +100,9 @@ public class WMyWidget extends WWidget {
 When a widget has gained focus, the event `onFocusGained` method will trigger. When it loses focus again the `onFocusLost` method will trigger.
 
 ### On key pressed
-**Keyboard events will only trigger when your widget is focussed**
+**Keyboard events will only trigger when your widget is focused.**
 
-There are two different keyboard events. `onKeyPressed` and `onCharTyped`
+There are two different keyboard events, `onKeyPressed` and `onCharTyped`.
 
 `onCharTyped` will only pass what character was typed
 
