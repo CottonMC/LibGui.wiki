@@ -17,6 +17,7 @@
 [[Sliders]]  
 [[Lists]]  
 [[Text fields]]  
+[[Scroll panels]]  
 
 [[Background painters]]  
 
