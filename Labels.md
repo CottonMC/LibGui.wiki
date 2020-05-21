@@ -1,6 +1,9 @@
 **Labels** are the simplest widget. They display a single line of text.
+There are two types of labels in LibGui: `WLabel`s and `WDynamicLabel`s.
 
-A label can be made from any `Text` instance, like `TranslatableText` or `LiteralText`.
+`WLabel` has a normal `Text` object which can be manipulated with setters. `WDynamicLabel` pulls its text as a string each time it renders, so it's useful for rapidly updating data.
+
+A `WLabel` can be made from any `Text` instance, like `TranslatableText` or `LiteralText`.
 
 **Example:**
 ```java
@@ -29,3 +32,21 @@ label.setColor(0xFF0000).setDarkmodeColor(0x0000FF);
 ```
 
 > TODO: Add screenshot
+
+## Dynamic labels
+
+Dynamic labels (`WDynamicLabel`) gets its text from a `Supplier<String>` each time it renders.
+
+Translations in dynamic labels should be done with Minecraft's `I18n` class.
+
+```java
+// A label that shows the time:
+WDynamicLabel label = new WDynamicLabel(() -> I18n.translate("text.my_mod.time", System.currentTimeMillis()));
+```
+
+`en_us.json`:  
+```json
+{
+  "text.my_mod.time": "Time: %d"
+}
+```
