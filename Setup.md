@@ -12,7 +12,7 @@ This is how to get LibGui into your development environment:
     ```
    > **Note:** This is not the same `repositories` as the one in `publishing`! You have to add the repository to a top-level `repositories` block.
 
-2. Add the dependency:
+2. Add the dependency, replacing `<version>` with your desired LibGui version:
     ```groovy
     dependencies {
         modImplementation "io.github.cottonmc:LibGui:<version>"
