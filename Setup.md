@@ -6,7 +6,7 @@ This is how to get LibGui into your development environment:
     repositories {
         maven {
             name = "CottonMC"
-            url = "http://server.bbkr.space:8081/artifactory/libs-release"
+            url = "https://server.bbkr.space/artifactory/libs-release"
         }
     }
     ```
