@@ -11,7 +11,7 @@ WLabel label = new WLabel(new TranslatableText("block.minecraft.stone"));
 root.add(label, 0, 0, 4, 1);
 ```
 
-> TODO: Add screenshot
+![A simple label](https://cdn.discordapp.com/attachments/719237804886065152/719249696068993044/unknown.png)
 
 ## Aligning labels
 
@@ -21,7 +21,7 @@ The text of a label is on the left side by default. You can use `WLabel.setAlign
 label.setAlignment(Alignment.CENTER);
 ```
 
-> TODO: Add screenshot
+![A centered label](https://cdn.discordapp.com/attachments/719237804886065152/719248117354070136/unknown.png)
 
 ## Colors
 
@@ -31,7 +31,7 @@ The color of a label changes depending on the darkmode setting of LibGui. You ca
 label.setColor(0xFF0000).setDarkmodeColor(0x0000FF);
 ```
 
-> TODO: Add screenshot
+![A colored label](https://cdn.discordapp.com/attachments/719237804886065152/719248401161781258/unknown.png)
 
 ## Dynamic labels
 
@@ -50,3 +50,5 @@ WDynamicLabel label = new WDynamicLabel(() -> I18n.translate("text.my_mod.time",
   "text.my_mod.time": "Time: %d"
 }
 ```
+
+![A dynamic label](https://cdn.discordapp.com/attachments/719237804886065152/719249149974937601/dynamic_label.gif)
