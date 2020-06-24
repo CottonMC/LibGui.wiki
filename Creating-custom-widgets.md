@@ -15,7 +15,7 @@ public class WMyWidget extends WWidget {
 
     @Environment(EnvType.CLIENT)
     @Override
-    public void paintBackground(int x, int y, int mouseX, int mouseY) {
+    public void paint(MatrixStack matrices, int x, int y, int mouseX, int mouseY) {
         // This is the most important method of a custom widget, where you decide how it'll look.
     }
 }
@@ -33,7 +33,7 @@ public class WMyWidget extends WWidget {
     // ...
     @Environment(EnvType.CLIENT)
     @Override
-    public void paintBackground(int x, int y, int mouseX, int mouseY) {
+    public void paint(MatrixStack matrices, int x, int y, int mouseX, int mouseY) {
         // If you want the whole texture
         ScreenDrawing.texturedRect(x, y, width, height, TEXTURE, 0xFFFFFFFF);
 
@@ -54,6 +54,7 @@ There are several event methods in the `WWidget` class that can be overwritten t
 The obvious one. When a user clicks on `WMyWidget` then `onClick` will execute.
 ```java
 public class WMyWidget extends WWidget {
+    @Environment(EnvType.CLIENT)
     @Override
     public void onClick(int x, int y, int button) {
         // x & y are the coordinates of the mouse when the event was triggered
@@ -71,6 +72,7 @@ The `button` codes are:
 This event will trigger when the user scrolls in the widget.
 ```java
 public class WMyWidget extends WWidget {
+    @Environment(EnvType.CLIENT)
     @Override
     public void onMouseScroll(int x, int y, double amount) {
         super.onMouseScroll(x, y, amount);
@@ -85,6 +87,7 @@ Some events will only trigger when a widget has been focused (like focusing an i
 
 ```java
 public class WMyWidget extends WWidget {
+    @Environment(EnvType.CLIENT)
     @Override
     public void onClick(int x, int y, int button) {
         requestFocus(); // To focus a widget
@@ -113,6 +116,7 @@ There are two different keyboard events, `onKeyPressed` and `onCharTyped`.
 
 ```java
 public class WMyWidget extends WWidget {
+    @Environment(EnvType.CLIENT)
     @Override
     public void onClick(int x, int y, int button) {
         requestFocus();
@@ -123,11 +127,13 @@ public class WMyWidget extends WWidget {
         return true;
     }
 
+    @Environment(EnvType.CLIENT)
     @Override
     public void onCharTyped(char ch) {
         System.out.println("Character typed: " + ch);
     }
 
+    @Environment(EnvType.CLIENT)
     @Override
     public void onKeyPressed(int ch, int key, int modifiers) {
         System.out.println("Key pressed: " + ch);
