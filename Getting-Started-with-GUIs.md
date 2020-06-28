@@ -56,8 +56,10 @@ SCREEN_HANDLER_TYPE = ScreenHandlerRegistry.registerSimple(ExampleBlock.ID, (syn
 
 Somewhere in a "client" ModInitializer so that it runs only on client startup:
 ```java
-ScreenRegistry.register(MyMod.SCREEN_HANDLER_TYPE, (gui, inventory, title) -> new ExampleBlockScreen(gui, inventory, title));
+ScreenRegistry.<ExampleGuiDescription, ExampleBlockScreen>register(MyMod.SCREEN_HANDLER_TYPE, (gui, inventory, title) -> new ExampleBlockScreen(gui, inventory, title));
 ```
+
+Note that you in most cases have to have the manual generics specified for the `ScreenRegistry.register` call; the compiler has trouble with calling that method.
 
 This is the same thing, but for the client. Again, the other side of this is coming right up. To configure the initializers, you will see an `entrypoints` object in the `fabric.mod.json` file. Make sure you have the entrypoints `"main"` and `"client"` configured to your wishes.
 
