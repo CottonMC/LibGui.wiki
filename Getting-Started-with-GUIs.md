@@ -17,9 +17,10 @@ Later in the process we'll implement the `onUse` method on the Block.
 
 ```java
 public class ExampleGuiDescription extends SyncedGuiDescription {
+    private static final int INVENTORY_SIZE = 1;
 
     public ExampleGuiDescription(int syncId, PlayerInventory playerInventory, ScreenHandlerContext context) {
-        super(MyMod.SCREEN_HANDLER_TYPE, syncId, playerInventory, getBlockInventory(context), getBlockPropertyDelegate(context));
+        super(MyMod.SCREEN_HANDLER_TYPE, syncId, playerInventory, getBlockInventory(context, INVENTORY_SIZE), getBlockPropertyDelegate(context));
 
         WGridPanel root = new WGridPanel();
         setRootPanel(root);
