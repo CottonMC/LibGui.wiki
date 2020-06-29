@@ -57,7 +57,7 @@ SCREEN_HANDLER_TYPE = ScreenHandlerRegistry.registerSimple(ExampleBlock.ID, (syn
 
 Somewhere in a "client" ModInitializer so that it runs only on client startup:
 ```java
-ScreenRegistry.<ExampleGuiDescription, ExampleBlockScreen>register(MyMod.SCREEN_HANDLER_TYPE, (gui, inventory, title) -> new ExampleBlockScreen(gui, inventory, title));
+ScreenRegistry.<ExampleGuiDescription, ExampleBlockScreen>register(MyMod.SCREEN_HANDLER_TYPE, (gui, inventory, title) -> new ExampleBlockScreen(gui, inventory.player, title));
 ```
 
 Note that you in most cases have to have the manual generics specified for the `ScreenRegistry.register` call; the compiler has trouble with calling that method.
