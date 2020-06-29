@@ -6,7 +6,7 @@ If you prefer to watch a **video tutorial**, there is one available on YouTube f
 * If your block has an inventory, `InventoryProvider` on the Block and/or BlockEntity (More information on how to add an inventory in the [fabric docs](https://fabricmc.net/wiki/tutorial:inventory))
 * If you want numeric fields, `PropertyDelegateHolder` on the Block and/or BlockEntity
 * `NamedScreenHandlerFactory` on the BlockEntity
-  * An implementation of `Block.createScreenHandlerFactory` for accessing the block entity.
+  * An implementation of `Block.createScreenHandlerFactory` in your block class for accessing the block entity.
     Vanilla's `BlockWithEntity` implements this for you if you extend it.
 
 Later in the process we'll implement the `onUse` method on the Block.
