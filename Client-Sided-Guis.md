@@ -1,9 +1,9 @@
-If you're writing a config panel, an instruction book, or any other non-inventory gui, it's often easier to have nothing to do with `AbstractContainerScreen`. That's where `ClientCottonScreen` comes in.
+If you're writing a config panel, an instruction book, or any other non-inventory gui, it's often easier to have nothing to do with `HandledScreen`. That's where `CottonClientScreen` comes in.
 
-If you prefer to watch a **video tutorial**. There is one available on YouTube: <https://www.youtube.com/watch?v=WZbKcQ6B12I>
+If you prefer to watch a **video tutorial**. There is one available on YouTube for **Minecraft 1.15**: <https://www.youtube.com/watch?v=WZbKcQ6B12I>
 
 To set up a clientside cotton gui, we will:
-* Make a subclass of ClientCottonScreen - you probably won't modify your subclass at all, but it helps people writing addons to your mod target your gui specifically.
+* Make a subclass of CottonClientScreen - you probably won't modify your subclass at all, but it helps people writing addons to your mod target your gui specifically.
 * Make a subclass of LightweightGuiDescription - this is the heart of your gui. You'll add all your widgets and painters to this.
 * Ask minecraft to open your gui
 
@@ -13,16 +13,17 @@ To set up a clientside cotton gui, we will:
 package com.examplemod;
 
 import io.github.cottonmc.cotton.gui.GuiDescription;
-import io.github.cottonmc.cotton.gui.client.ClientCottonScreen;
+import io.github.cottonmc.cotton.gui.client.CottonClientScreen;
 
-/** This subclass doesn't need to do anything, just be a distinct
- *  class so that anyone making edits or adding buttons can find us
- *  with an instanceof check */
-public class ExampleScreen extends ClientCottonScreen {
+/**
+ * This subclass doesn't need to do anything, just be a distinct
+ * class so that anyone making edits or adding buttons can find us
+ * with an instanceof check
+ */
+public class ExampleScreen extends CottonClientScreen {
     public ExampleScreen(GuiDescription description) {
         super(description);
     }
-
 }
 ```
 
@@ -46,13 +47,6 @@ public class ExampleGui extends LightweightGuiDescription {
 
         root.validate(this);
     }
-    
-    
-    
-    @Override
-    public void addPainters() {
-        getRootPanel().setBackgroundPainter(BackgroundPainter.VANILLA); //This is done automatically though
-    }
 }
 ```
 
@@ -68,12 +62,12 @@ Assuming your ClientCottonScreen subclass is called ExampleScreen, and your Ligh
 MinecraftClient.getInstance().openScreen(new ExampleScreen(new ExampleGui()));
 ```
 
-or, if you elect not to subclass ClientCottonScreen, the following will also work:
+or, if you elect not to subclass CottonClientScreen, the following will also work:
 ```java
-MinecraftClient.getInstance().openScreen(new ClientCottonScreen(new ExampleGui()));
+MinecraftClient.getInstance().openScreen(new CottonClientScreen(new ExampleGui()));
 ```
 
-That's it. No ContainerType, no packets, just **be absolutely certain to only do this on the client**.
+That's it. No ScreenHandlerType, no packets, just **be absolutely certain to only do this on the client**.
 
 ## Next steps
-(coming soon: How to add your ClientCottonScreen as a modmenu settings gui)
+(coming soon: How to add your CottonClientScreen as a modmenu settings gui)
