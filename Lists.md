@@ -1,10 +1,10 @@
-The **``WListPanel``** is used to represent a list of data in a GUI.
+The **[`WListPanel`][WListPanel]** is used to represent a list of data in a GUI.
 
 ![](https://i.imgur.com/feZzgWY.png) ![](https://i.imgur.com/zxHkmvI.png)
 
 ## Getting started
 
-To get started we need one important thing of course which is the data. The data can be any instance of a ``List``.
+To get started we need one important thing of course which is the data. The data can be any instance of a `List`.
 
 ```java
     ArrayList<String> data = new ArrayList<>();
@@ -12,9 +12,9 @@ To get started we need one important thing of course which is the data. The data
     data.add("Strange Home");
 ```
 
-## Creating the ``WListPanel`` item model
+## Creating the list item model
 
-Now that we have the data, we have to insert it into the ``WListPanel``. To do this we need to configure how each item of the list will look. We can create a model for each item in the list.
+Now that we have the data, we have to insert it into the `WListPanel`. To do this we need to configure how each item of the list will look. We can create a model for each item in the list.
 
 ```java
     public static class PortalDestination extends WPlainPanel {
@@ -35,11 +35,11 @@ Now that we have the data, we have to insert it into the ``WListPanel``. To do t
 	}
 ```
 
-We create an internal class ``PortalDestination`` that will represent an item on the list. As you can see this list item can contain multiple widgets.
+We create an internal class `PortalDestination` that will represent an item on the list. As you can see this list item can contain multiple widgets.
 
-## Configuring the ``WListPanel`` items
+## Configuring the list items
 
-We need to insert the data into the ``WListPanel``, but we still need to configure how we want that; which piece of data goes where on our screen.
+We need to insert the data into the `WListPanel`, but we still need to configure how we want that; which piece of data goes where on our screen.
 
 ```java
     BiConsumer<String, PortalDestination> configurator = (String s, PortalDestination destination) -> {
@@ -49,13 +49,13 @@ We need to insert the data into the ``WListPanel``, but we still need to configu
     };
 ```
 
-Here we do exactly that. We put the values from the ``List`` into our ``WListPanel`` one by one inserting the data from our list into the ``PortalDestination`` model.
+Here we do exactly that. We put the values from the `List` into our `WListPanel` one by one inserting the data from our list into the `PortalDestination` model.
 
 In this example, we only use a list of strings, but it could be a list of any data.
 
-## Creating the ``WListPanel`` itself
+## Creating the `WListPanel` itself
 
-Now all that's left is to create an instance of the ``WListPanel`` and add it to the root panel.
+Now all that's left is to create an instance of the `WListPanel` and add it to the root panel.
 
 ```java
     WListPanel<String, PortalDestination> list = new WListPanel<>(data, PortalDestination::new, configurator);
@@ -64,3 +64,5 @@ Now all that's left is to create an instance of the ``WListPanel`` and add it to
 ```
 
 ![](https://i.imgur.com/Qx5iW4Q.png)
+
+[WListPanel]: https://cottonmc.github.io/docs/libgui/io/github/cottonmc/cotton/gui/widget/WListPanel.html
