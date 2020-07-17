@@ -11,14 +11,14 @@
 [[Labels and texts]]  
 [[Panels]]  
 [[Buttons]]  
-[[Text fields]] 
+[[Text fields]]  
 [[Bars]]  
 [[Scroll panels]]  
 [[Item slots]]  
 [[Item displays]]  
 [[Sprites]]  
 [[Sliders]]  
-[[Lists]]   
+[[Lists]]  
 
 ### Components of a screen
 [[Background painters]]  
