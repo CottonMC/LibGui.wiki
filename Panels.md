@@ -1,4 +1,5 @@
-`WPanel`s are the most important widgets in LibGui. They contain other widgets.
+**Panels** are widgets that contain other widgets. All panels in LibGui extend the `WPanel` class,
+which defines basic implementations for input events and rendering.
 
 ## Root panels
 Each `GuiDescription` has a root panel that stores all widgets. By default,
