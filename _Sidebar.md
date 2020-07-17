@@ -8,18 +8,21 @@
 [[Client Sided Guis]]
 
 ### Working with widgets
-[[Labels]]  
+[[Labels and texts]]  
 [[Panels]]  
 [[Buttons]]  
-[[Slots]]  
+[[Item slots]]  
 [[Bars]]  
 [[Sprites]]  
 [[Sliders]]  
 [[Lists]]  
 [[Text fields]]  
 [[Scroll panels]]  
+[[Item displays]]  
 
+### Components of a screen
 [[Background painters]]  
+[[Synced properties]]  
 
 ### Advanced guides
 [[Creating custom widgets]]
