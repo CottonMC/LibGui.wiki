@@ -1,4 +1,4 @@
-**Buttons** are everywhere in Minecraft's screens: in the title screen, pause menu, and — you guessed it — in LibGui screens!
+**Buttons** are everywhere in Minecraft: in the title screen, the pause menu, and — you guessed it — LibGui screens!
 
 There are two types of buttons: the plain and simple `WButton`, and the switch-like `WToggleButton`.
 
