@@ -2,7 +2,7 @@
 
 There are two types of buttons: the plain and simple `WButton`, and the switch-like `WToggleButton`.
 
-### Regular buttons (`WButton`)
+## Regular buttons (`WButton`)
 
 `WButton` represents a normal Minecraft-style button that runs code when you click it.
 
@@ -18,7 +18,7 @@ button.setOnClick(() -> {
 
 Note that buttons are always 20 pixels high.
 
-#### Adding an icon
+### Adding an icon
 
 Since LibGui 2.2.0, buttons can also have small icons drawn on them.
 Currently, icons can be a texture (`TextureIcon`) or an item (`ItemIcon`).
@@ -30,6 +30,6 @@ button.setIcon(new ItemIcon(new ItemStack(Items.SANDSTONE)));
 
 > TODO: Add screenshot
 
-### Toggle buttons (`WToggleButton`)
+## Toggle buttons (`WToggleButton`)
 
 > TODO: Add toggle button documentation
