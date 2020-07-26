@@ -12,7 +12,7 @@
 [[Panels]]  
 [[Buttons]]  
 [[Text fields]]  
-[[Bars]]  
+[[Progress bars|Bars]]  
 [[Scroll panels]]  
 [[Item slots]]  
 [[Item displays]]  
