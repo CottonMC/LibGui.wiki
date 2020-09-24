@@ -13,6 +13,7 @@
 [[Buttons]]  
 [[Text fields]]  
 [[Progress bars|Bars]]  
+[[Tab panels]]  
 [[Scroll panels]]  
 [[Item slots]]  
 [[Item displays]]  
