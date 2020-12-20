@@ -15,7 +15,9 @@ This is how to get LibGui into your development environment:
 2. Add the dependency, replacing `<version>` with your desired LibGui version:
     ```groovy
     dependencies {
-        modImplementation "io.github.cottonmc:LibGui:<version>"
+        modImplementation include("io.github.cottonmc:LibGui:<version>")
     }
     ```
+    The `include` makes Loom bundle LibGui within your mod jar.
+
     Here's the latest version: [![Maven metadata URL](https://img.shields.io/maven-metadata/v/http/server.bbkr.space:8081/artifactory/libs-release/io/github/cottonmc/LibGui/maven-metadata.xml.svg?style=flat-square&color=49bfe0)](http://server.bbkr.space:8081/artifactory/libs-release/io/github/cottonmc/LibGui)
