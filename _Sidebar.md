@@ -1,5 +1,5 @@
 [[Home]]  
-[[2.0 migration guide]]
+[[2.0 migration guide]]  
 [[4.0 migration guide]]
 
 ### Getting started
