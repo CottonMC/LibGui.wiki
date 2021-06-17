@@ -35,12 +35,12 @@ public class WMyWidget extends WWidget {
     @Override
     public void paint(MatrixStack matrices, int x, int y, int mouseX, int mouseY) {
         // If you want the whole texture
-        ScreenDrawing.texturedRect(x, y, width, height, TEXTURE, 0xFFFFFFFF);
+        ScreenDrawing.texturedRect(matrices, x, y, width, height, TEXTURE, 0xFFFFFFFF);
 
         // or for partial textures:
-        ScreenDrawing.texturedRect(x, y, width, height, TEXTURE, u1, v1, u2, v2, 0xFFFFFFFF);
+        ScreenDrawing.texturedRect(matrices, x, y, width, height, TEXTURE, u1, v1, u2, v2, 0xFFFFFFFF);
         // u1, v1, u2, v2 are fractions of the texture dimensions, so for example for the top half (u: 0-1, v: 0-0.5):
-        ScreenDrawing.texturedRect(x, y, width, height, TEXTURE, 0f, 0f, 1f, 0.5f, 0xFFFFFFFF);
+        ScreenDrawing.texturedRect(matrices, x, y, width, height, TEXTURE, 0f, 0f, 1f, 0.5f, 0xFFFFFFFF);
 
         // the 0xFFFFFFFF is the color in ARGB format, which in this case is white
     }
@@ -50,15 +50,18 @@ public class WMyWidget extends WWidget {
 ## Custom input handling
 There are several event methods in the `WWidget` class that can be overwritten to change functionality. We will go over a few of them.
 
+Note that they all return `InputResult`. This describes whether the mouse input was `PROCESSED` or `IGNORED`. It's important to return the correct value since it affects the passthrough of mouse events - by returning `IGNORED`, you're allowing the ignored mouse event to pass through to lower widgets.
+
 ### Mouse clicked
 The obvious one. When a user clicks on `WMyWidget` then `onClick` will execute.
 ```java
 public class WMyWidget extends WWidget {
     @Environment(EnvType.CLIENT)
     @Override
-    public void onClick(int x, int y, int button) {
+    public InputResult onClick(int x, int y, int button) {
         // x & y are the coordinates of the mouse when the event was triggered
         // int button is which button was pressed
+        return InputResult.PROCESSED;
     }
 
 }
@@ -74,9 +77,10 @@ This event will trigger when the user scrolls in the widget.
 public class WMyWidget extends WWidget {
     @Environment(EnvType.CLIENT)
     @Override
-    public void onMouseScroll(int x, int y, double amount) {
+    public InputResult onMouseScroll(int x, int y, double amount) {
         super.onMouseScroll(x, y, amount);
         // x & y are the coordinates of the mouse when the event was triggered
+        return InputResult.PROCESSED;
     }
 }
 ```
@@ -89,8 +93,9 @@ Some events will only trigger when a widget has been focused (like focusing an i
 public class WMyWidget extends WWidget {
     @Environment(EnvType.CLIENT)
     @Override
-    public void onClick(int x, int y, int button) {
+    public InputResult onClick(int x, int y, int button) {
         requestFocus(); // To focus a widget
+        return InputResult.PROCESSED;
     }
 
     @Override
@@ -118,8 +123,9 @@ There are two different keyboard events, `onKeyPressed` and `onCharTyped`.
 public class WMyWidget extends WWidget {
     @Environment(EnvType.CLIENT)
     @Override
-    public void onClick(int x, int y, int button) {
+    public InputResult onClick(int x, int y, int button) {
         requestFocus();
+        return InputResult.PROCESSED;
     }
 
     @Override
