@@ -35,6 +35,7 @@ public class ExampleGui extends LightweightGuiDescription {
         WGridPanel root = new WGridPanel();
         setRootPanel(root);
         root.setSize(256, 240);
+        root.setInsets(Insets.ROOT_PANEL);
         
         WSprite icon = new WSprite(new Identifier("minecraft:textures/item/redstone.png"));
         root.add(icon, 0, 2, 1, 1);
