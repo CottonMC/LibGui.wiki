@@ -25,6 +25,7 @@ public class ExampleGuiDescription extends SyncedGuiDescription {
         WGridPanel root = new WGridPanel();
         setRootPanel(root);
         root.setSize(300, 200);
+        root.setInsets(Insets.ROOT_PANEL);
 
         WItemSlot itemSlot = WItemSlot.of(blockInventory, 0);
         root.add(itemSlot, 4, 1);
