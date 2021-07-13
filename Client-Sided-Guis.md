@@ -57,15 +57,15 @@ WWidgets can be subclassed and remixed into extremely custom controls. There are
 
 ## Opening Your Gui
 
-Assuming your ClientCottonScreen subclass is called ExampleScreen, and your LightweightGuiDescription is called ExampleGui, the process to open your gui is pretty simple. **Only do this once you're sure you're only running on the client**. Many events like `Item.use` or `Item.useOnBlock` get called on the logical server too, so doublecheck your `world.isClient` :)
+Assuming your ClientCottonScreen subclass is called ExampleScreen, and your LightweightGuiDescription is called ExampleGui, the process to open your gui is pretty simple. **Only do this once you're sure you're only running on the client**. Many events like `Item.use` or `Item.useOnBlock` get called on the logical server too, so double-check your `world.isClient` :)
 
 ```java
-MinecraftClient.getInstance().openScreen(new ExampleScreen(new ExampleGui()));
+MinecraftClient.getInstance().setScreen(new ExampleScreen(new ExampleGui()));
 ```
 
 or, if you elect not to subclass CottonClientScreen, the following will also work:
 ```java
-MinecraftClient.getInstance().openScreen(new CottonClientScreen(new ExampleGui()));
+MinecraftClient.getInstance().setScreen(new CottonClientScreen(new ExampleGui()));
 ```
 
 That's it. No ScreenHandlerType, no packets, just **be absolutely certain to only do this on the client**.
