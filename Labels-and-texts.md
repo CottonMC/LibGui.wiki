@@ -3,11 +3,11 @@ There are two types of labels in LibGui: `WLabel`s and `WDynamicLabel`s.
 
 `WLabel` has a normal `Text` object which can be manipulated with setters. `WDynamicLabel` pulls its text as a string each time it renders, so it's useful for rapidly updating data.
 
-A `WLabel` can be made from any `Text` instance, like `TranslatableText` or `LiteralText`.
+A `WLabel` can be made from any kind of `Text`, like `Text.translatable` or `Text.literal`.
 
 **Example:**
 ```java
-WLabel label = new WLabel(new TranslatableText("block.minecraft.stone"));
+WLabel label = new WLabel(Text.translatable("block.minecraft.stone"));
 root.add(label, 0, 0, 4, 1);
 ```
 
