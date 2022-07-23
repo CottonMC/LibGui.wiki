@@ -53,15 +53,15 @@ Subclassing `CottonInventoryScreen` is optional but highly recommended. You coul
 
 Somewhere in a "main" ModInitializer so that it runs on both client and server:
 ```java
-SCREEN_HANDLER_TYPE = ScreenHandlerRegistry.registerSimple(ExampleBlock.ID, (syncId, inventory) -> new ExampleGuiDescription(syncId, inventory, ScreenHandlerContext.EMPTY));
+SCREEN_HANDLER_TYPE = Registry.register(Registry.SCREEN_HANDLER, ExampleBlock.ID, new ScreenHandlerType<>((syncId, inventory) -> new ExampleGuiDescription(syncId, inventory, ScreenHandlerContext.EMPTY)));
 ```
 
 Somewhere in a "client" ModInitializer so that it runs only on client startup:
 ```java
-ScreenRegistry.<ExampleGuiDescription, ExampleBlockScreen>register(MyMod.SCREEN_HANDLER_TYPE, (gui, inventory, title) -> new ExampleBlockScreen(gui, inventory.player, title));
+HandledScreens.<ExampleGuiDescription, ExampleBlockScreen>register(MyMod.SCREEN_HANDLER_TYPE, (gui, inventory, title) -> new ExampleBlockScreen(gui, inventory.player, title));
 ```
 
-Note that you in most cases have to have the manual generics specified for the `ScreenRegistry.register` call; the compiler has trouble with calling that method.
+Note that you in most cases have to have the manual generics specified for the `HandledScreens.register` call; the compiler has trouble with calling that method.
 
 This is the same thing, but for the client. Again, the other side of this is coming right up. To configure the initializers, you will see an `entrypoints` object in the `fabric.mod.json` file. Make sure you have the entrypoints `"main"` and `"client"` configured to your wishes.
 
@@ -74,7 +74,7 @@ should extend. Other block entities can do it themselves like this:
 	@Override
 	public Text getDisplayName() {
 		// Using the block name as the screen title
-		return new TranslatableText(getCachedState().getBlock().getTranslationKey());
+		return Text.translatable(getCachedState().getBlock().getTranslationKey());
 	}
 
 	@Override
