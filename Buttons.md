@@ -6,7 +6,7 @@ There are two types of buttons: the plain and simple `WButton`, and the switch-l
 `WButton` represents a normal Minecraft-style button that runs code when you click it.
 
 ```java
-WButton button = new WButton(new LiteralText("Hello, world!"));
+WButton button = new WButton(Text.literal("Hello, world!"));
 button.setOnClick(() -> {
     // This code runs on the client when you click the button.
     System.out.println("Button clicked!");
@@ -41,7 +41,7 @@ Result:<br>
 `WToggleButton` represents a simple button to toggle between two states.  By default it renders as an on/off switch, but you can provide two `Texture`s or `Identifier`s for its active and non-active states respectively.
 
 ```java
-WToggleButton toggleButton = new WToggleButton(new LiteralText("This is a toggle button."));
+WToggleButton toggleButton = new WToggleButton(Text.literal("This is a toggle button."));
 toggleButton.setOnToggle(on -> {
     // This code runs on the client when you toggle the button.
     System.out.println("Toggle button toggled to " + (on ? "on" : "off"));
