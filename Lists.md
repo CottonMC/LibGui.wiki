@@ -25,9 +25,9 @@ Now that we have the data, we have to insert it into the `WListPanel`. To do thi
 		public PortalDestination() {
 			sprite = new WSprite(new Identifier("libgui-test:portal"));
 			this.add(sprite, 2, 2, 18, 18);
-			label = new WLabel("Foo");
+			label = new WLabel(Text.literal("Foo"));
 			this.add(label, 18+ 4, 2, 5*18, 18);
-			cost = new WLabel("1000 Xp");
+			cost = new WLabel(Text.literal("1000 Xp"));
 			this.add(cost, 2, 20, 6*18, 18);
 			
 			this.setSize(7*18, 2*18);
@@ -43,8 +43,8 @@ We need to insert the data into the `WListPanel`, but we still need to configure
 
 ```java
     BiConsumer<String, PortalDestination> configurator = (String s, PortalDestination destination) -> {
-                destination.label.setText(new LiteralText(s));
-                destination.cost.setText(new LiteralText("1000 xp"));
+                destination.label.setText(Text.literal(s));
+                destination.cost.setText(Text.literal("1000 xp"));
                 destination.sprite.setImage(new Identifier("libgui-test:portal1.png"));
     };
 ```
