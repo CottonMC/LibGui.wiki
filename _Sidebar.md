@@ -1,6 +1,4 @@
-[[Home]]  
-[[2.0 migration guide]]  
-[[4.0 migration guide]]
+[[Home]]
 
 ### Getting started
 [[Setting up LibGui|Setup]]
@@ -27,4 +25,9 @@
 [[Synced properties]]  
 
 ### Advanced guides
-[[Creating custom widgets]]
+[[Creating custom widgets]]  
+[[Screen networking]]
+
+### Migration guides
+[[2.0 migration guide]]  
+[[4.0 migration guide]]
