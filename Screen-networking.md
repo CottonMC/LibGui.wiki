@@ -8,7 +8,7 @@ It is a painless custom packet API for `SyncedGuiDescription`s.
 ## Introduction to `ScreenNetworking`
 
 You can obtain a `ScreenNetworking` instance for your GUI description
-with `ScreenNetworking.of`, which needs the GUI description and a network side
+with [`ScreenNetworking.of`][ofjd], which needs the GUI description and a network side
 to be passed in as parameters. The instance is only active on that side.
 
 For example, `ScreenNetworking.of(this, NetworkSide.SERVER)` can be used to
@@ -79,5 +79,6 @@ public MyGuiDescription(...) {
 }
 ```
 
+[ofjd]: https://cottonmc.github.io/docs/libgui/io/github/cottonmc/cotton/gui/networking/ScreenNetworking.html#of(io.github.cottonmc.cotton.gui.SyncedGuiDescription,io.github.cottonmc.cotton.gui.networking.NetworkSide)
 [receivejd]: https://cottonmc.github.io/docs/libgui/io/github/cottonmc/cotton/gui/networking/ScreenNetworking.html#receive(net.minecraft.util.Identifier,io.github.cottonmc.cotton.gui.networking.ScreenNetworking.MessageReceiver)
 [sendjd]: https://cottonmc.github.io/docs/libgui/io/github/cottonmc/cotton/gui/networking/ScreenNetworking.html#send(net.minecraft.util.Identifier,java.util.function.Consumer)
