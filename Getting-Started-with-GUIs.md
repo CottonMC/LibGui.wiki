@@ -53,7 +53,9 @@ Subclassing `CottonInventoryScreen` is optional but highly recommended. You coul
 
 Somewhere in a "main" ModInitializer so that it runs on both client and server:
 ```java
-SCREEN_HANDLER_TYPE = Registry.register(Registry.SCREEN_HANDLER, ExampleBlock.ID, new ScreenHandlerType<>((syncId, inventory) -> new ExampleGuiDescription(syncId, inventory, ScreenHandlerContext.EMPTY)));
+SCREEN_HANDLER_TYPE = Registry.register(Registry.SCREEN_HANDLER, ExampleBlock.ID,
+    new ScreenHandlerType<>((syncId, inventory) -> new ExampleGuiDescription(syncId, inventory, ScreenHandlerContext.EMPTY),
+        FeatureFlags.VANILLA_FEATURES));
 ```
 
 Somewhere in a "client" ModInitializer so that it runs only on client startup:
