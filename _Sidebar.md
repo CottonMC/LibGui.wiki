@@ -23,6 +23,7 @@
 ### Components of a screen
 [[Background painters]]  
 [[Synced properties]]  
+[[Dark mode]]  
 
 ### Advanced guides
 [[Creating custom widgets]]  
