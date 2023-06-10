@@ -35,7 +35,7 @@ public class MyBlockEntity extends BlockEntity {
         }
 
         @Override
-        public int set(int index, int value) {
+        public void set(int index, int value) {
             // This is used on the other side of the sync if you're using extended screen handlers.
             // Generally you'll want to have a working implementation for mutable properties, such as our progress.
 
