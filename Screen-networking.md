@@ -71,7 +71,7 @@ public MyGuiDescription(...) {
     // Sending
     WButton button = ...;
     button.setOnClick(() -> {
-        ScreenNetworking.of(this, NetworkSide.CLIENT).send(MESSAGE_ID, buf .> {
+        ScreenNetworking.of(this, NetworkSide.CLIENT).send(MESSAGE_ID, buf -> {
             // Write the lucky number
             buf.writeInt(123);
         });
