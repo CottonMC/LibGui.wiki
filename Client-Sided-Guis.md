@@ -7,7 +7,7 @@ To set up a clientside cotton gui, we will:
 * Make a subclass of LightweightGuiDescription - this is the heart of your gui. You'll add all your widgets and painters to this.
 * Ask minecraft to open your gui
 
-## Subclassing ClientCottonScreen
+## Subclassing CottonClientScreen
 
 ```java
 package com.examplemod;
