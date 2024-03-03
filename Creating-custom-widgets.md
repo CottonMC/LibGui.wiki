@@ -15,7 +15,7 @@ public class WMyWidget extends WWidget {
 
     @Environment(EnvType.CLIENT)
     @Override
-    public void paint(MatrixStack matrices, int x, int y, int mouseX, int mouseY) {
+    public void paint(DrawContext context, int x, int y, int mouseX, int mouseY) {
         // This is the most important method of a custom widget, where you decide how it'll look.
     }
 }
@@ -33,14 +33,14 @@ public class WMyWidget extends WWidget {
     // ...
     @Environment(EnvType.CLIENT)
     @Override
-    public void paint(MatrixStack matrices, int x, int y, int mouseX, int mouseY) {
+    public void paint(DrawContext context, int x, int y, int mouseX, int mouseY) {
         // If you want the whole texture
-        ScreenDrawing.texturedRect(matrices, x, y, width, height, TEXTURE, 0xFFFFFFFF);
+        ScreenDrawing.texturedRect(context, x, y, width, height, TEXTURE, 0xFFFFFFFF);
 
         // or for partial textures:
-        ScreenDrawing.texturedRect(matrices, x, y, width, height, TEXTURE, u1, v1, u2, v2, 0xFFFFFFFF);
+        ScreenDrawing.texturedRect(context, x, y, width, height, TEXTURE, u1, v1, u2, v2, 0xFFFFFFFF);
         // u1, v1, u2, v2 are fractions of the texture dimensions, so for example for the top half (u: 0-1, v: 0-0.5):
-        ScreenDrawing.texturedRect(matrices, x, y, width, height, TEXTURE, 0f, 0f, 1f, 0.5f, 0xFFFFFFFF);
+        ScreenDrawing.texturedRect(context, x, y, width, height, TEXTURE, 0f, 0f, 1f, 0.5f, 0xFFFFFFFF);
 
         // the 0xFFFFFFFF is the color in ARGB format, which in this case is white
     }
