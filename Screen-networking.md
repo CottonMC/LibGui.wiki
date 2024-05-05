@@ -22,7 +22,7 @@ Messages are the screen networking analogue of packets.
 Each message has a unique ID which LibGui uses to check that the receiving
 can check whether it can handle the message.
 
-Messages can carry arbitrary data in their packet byte buffer.
+Messages can carry arbitrary data which is (de)serialized using a codec.
 The data can be useful for syncing inputs like text fields or slider values to the server.
 
 ### Receiving messages
@@ -31,9 +31,9 @@ You can register a receiver using [`ScreenNetworking.receive`][receivejd].
 For example, to receive a client→server message you would `receive` on a server:
 
 ```java
-ScreenNetworking.of(this, NetworkSide.SERVER).receive(MESSAGE_ID, buf -> {
+ScreenNetworking.of(this, NetworkSide.SERVER).receive(MESSAGE_ID, MESSAGE_CODEC, data -> {
     // This lambda executes when your message is received.
-    // You can also read your custom data from the buffer if needed.
+    // The custom data has been read by the given codec.
 });
 ```
 
@@ -43,9 +43,7 @@ Sending is done in a similar way using [`ScreenNetworking.send`][sendjd].
 
 ```java
 // NetworkSide.CLIENT means that you are sending the message from the client.
-ScreenNetworking.of(this, NetworkSide.CLIENT).send(MESSAGE_ID, buf -> {
-    // If needed, you can write any custom data to the buffer here.
-});
+ScreenNetworking.of(this, NetworkSide.CLIENT).send(MESSAGE_ID, MESSAGE_CODEC, data);
 ```
 
 ## Full example: button clicks
@@ -63,22 +61,19 @@ public MyGuiDescription(...) {
     // ...
 
     // Receiving
-    ScreenNetworking.of(this, NetworkSide.SERVER).receive(MESSAGE_ID, buf -> {
+    ScreenNetworking.of(this, NetworkSide.SERVER).receive(MESSAGE_ID, Codec.INT, data -> {
         // Example data: a lucky number as an int
-        System.out.println("Your lucky number is " + buf.readInt() + "!");
+        System.out.println("Your lucky number is " + data + "!");
     });
 
-    // Sending
+    // We're sending from a button. The packet data is our lucky number, 123.
     WButton button = ...;
     button.setOnClick(() -> {
-        ScreenNetworking.of(this, NetworkSide.CLIENT).send(MESSAGE_ID, buf -> {
-            // Write the lucky number
-            buf.writeInt(123);
-        });
+        ScreenNetworking.of(this, NetworkSide.CLIENT).send(MESSAGE_ID, Codec.INT, 123);
     });
 }
 ```
 
 [ofjd]: https://cottonmc.github.io/docs/libgui/io/github/cottonmc/cotton/gui/networking/ScreenNetworking.html#of(io.github.cottonmc.cotton.gui.SyncedGuiDescription,io.github.cottonmc.cotton.gui.networking.NetworkSide)
-[receivejd]: https://cottonmc.github.io/docs/libgui/io/github/cottonmc/cotton/gui/networking/ScreenNetworking.html#receive(net.minecraft.util.Identifier,io.github.cottonmc.cotton.gui.networking.ScreenNetworking.MessageReceiver)
-[sendjd]: https://cottonmc.github.io/docs/libgui/io/github/cottonmc/cotton/gui/networking/ScreenNetworking.html#send(net.minecraft.util.Identifier,java.util.function.Consumer)
+[receivejd]: https://cottonmc.github.io/docs/libgui/io/github/cottonmc/cotton/gui/networking/ScreenNetworking.html#receive(net.minecraft.util.Identifier,com.mojang.serialization.Decoder,io.github.cottonmc.cotton.gui.networking.ScreenNetworking.MessageReceiver)
+[sendjd]: https://cottonmc.github.io/docs/libgui/io/github/cottonmc/cotton/gui/networking/ScreenNetworking.html#send(net.minecraft.util.Identifier,com.mojang.serialization.Encoder,D)
