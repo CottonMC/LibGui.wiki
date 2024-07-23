@@ -55,7 +55,7 @@ from the client to the server.
 // In your GUI description class:
 
 // The unique ID for the message. This can be any ID, it just has to match between the sender and the receiver.
-private static final Identifier BUTTON_CLICK_MESSAGE = new Identifier("my_mod", "button_click");
+private static final Identifier BUTTON_CLICK_MESSAGE = Identifier.of("my_mod", "button_click");
 
 public MyGuiDescription(...) {
     // ...
