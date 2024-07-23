@@ -29,7 +29,7 @@ The main utility class is `ScreenDrawing`, which can be used to draw various sha
 ### Textures
 ```java
 public class WMyWidget extends WWidget {
-    private static final Identifier TEXTURE = new Identifier("mymod", "textures/gui/my_widget.png");
+    private static final Identifier TEXTURE = Identifier.of("mymod", "textures/gui/my_widget.png");
     // ...
     @Environment(EnvType.CLIENT)
     @Override
