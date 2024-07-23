@@ -37,7 +37,7 @@ public class ExampleGui extends LightweightGuiDescription {
         root.setSize(256, 240);
         root.setInsets(Insets.ROOT_PANEL);
         
-        WSprite icon = new WSprite(new Identifier("minecraft:textures/item/redstone.png"));
+        WSprite icon = new WSprite(Identifier.ofVanilla("textures/item/redstone.png"));
         root.add(icon, 0, 2, 1, 1);
         
         WButton button = new WButton(Text.translatable("gui.examplemod.examplebutton"));
