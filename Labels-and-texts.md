@@ -15,10 +15,10 @@ root.add(label, 0, 0, 4, 1);
 
 ## Aligning labels
 
-The text of a label is on the left side by default. You can use `WLabel.setAlignment()` to change the alignment to `CENTER` or `RIGHT`.
+The text of a label is on the left side by default. You can use `WLabel.setHorizontalAlignment()` to change the alignment to `CENTER` or `RIGHT`.
 
 ```java
-label.setAlignment(Alignment.CENTER);
+label.setHorizontalAlignment(HorizontalAlignment.CENTER);
 ```
 
 ![A centered label](https://cdn.discordapp.com/attachments/719237804886065152/719248117354070136/unknown.png)
