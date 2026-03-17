@@ -1,12 +1,12 @@
 This is how to get LibGui into your development environment:
 
-1. Add the Cotton repository:
+1. Add the Maven repository:
 
     ```groovy
     repositories {
         maven {
-            name = "CottonMC"
-            url = "https://server.bbkr.space/artifactory/libs-release"
+            name = "AlexIIL"
+            url = "https://staging.alexiil.uk/maven/"
         }
     }
     ```
